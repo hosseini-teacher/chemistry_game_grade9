@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+<meta charset="UTF-8">
+<title>بازی شیمی پایه نهم</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: "Vazirmatn", Tahoma;
+    background: linear-gradient(135deg, #4facfe, #00f2fe);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    direction: rtl;
+}
+
+.game-card {
+    background: white;
+    width: 420px;
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+    text-align: center;
+}
+
+h2 {
+    color: #2c3e50;
+}
+
+.symbol-box {
+    font-size: 60px;
+    font-weight: bold;
+    background: #e3f2fd;
+    color: #1565c0;
+    border-radius: 15px;
+    margin: 15px auto;
+    width: 120px;
+    height: 120px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+input {
+    width: 90%;
+    padding: 10px;
+    margin: 6px 0;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 16px;
+}
+
+button {
+    background: #4caf50;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    font-size: 16px;
+    border-radius: 10px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+button:hover {
+    background: #43a047;
+}
+
+.info {
+    margin-top: 12px;
+    font-size: 15px;
+}
+
+.timer {
+    font-size: 18px;
+    color: #d32f2f;
+    font-weight: bold;
+}
+
+.score {
+    font-weight: bold;
+    color: #2e7d32;
+}
+
+.message {
+    margin-top: 10px;
+    min-height: 24px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="game-card">
+    <h2>🧪 بازی جدول تناوبی – نهم</h2>
+
+    <div class="symbol-box" id="symbol">H</div>
+
+    <input id="nameInput" placeholder="نام فارسی عنصر">
+    <input id="atomicInput" type="number" placeholder="عدد اتمی">
+
+    <div class="info">
+        ⏱️ زمان: <span class="timer" id="timer">15</span> ثانیه
+    </div>
+
+    <button onclick="checkAnswer()">ثبت پاسخ</button>
+
+    <div class="message" id="message"></div>
+
+    <div class="info">
+        ⭐ امتیاز: <span class="score" id="score">0</span> |
+        سؤال <span id="qNum">1</span> از 5
+    </div>
+</div>
+
+<script>
+const elements = [
+ {s:"H",n:"هیدروژن",a:1},{s:"He",n:"هلیم",a:2},{s:"Li",n:"لیتیم",a:3},
+ {s:"Be",n:"بریلیم",a:4},{s:"B",n:"بور",a:5},{s:"C",n:"کربن",a:6},
+ {s:"N",n:"نیتروژن",a:7},{s:"O",n:"اکسیژن",a:8},{s:"F",n:"فلوئور",a:9},
+ {s:"Ne",n:"نئون",a:10},{s:"Na",n:"سدیم",a:11},{s:"Mg",n:"منیزیم",a:12},
+ {s:"Al",n:"آلومینیوم",a:13},{s:"Si",n:"سیلیسیم",a:14},
+ {s:"P",n:"فسفر",a:15},{s:"S",n:"گوگرد",a:16},
+ {s:"Cl",n:"کلر",a:17},{s:"Ar",n:"آرگون",a:18}
+];
+
+let current, score=0, q=1, time=15, timer;
+
+function startGame(){
+    current = elements[Math.floor(Math.random()*elements.length)];
+    document.getElementById("symbol").innerText = current.s;
+    document.getElementById("nameInput").value = "";
+    document.getElementById("atomicInput").value = "";
+    document.getElementById("message").innerText = "";
+    startTimer();
+}
+
+function startTimer(){
+    clearInterval(timer);
+    time = 15;
+    document.getElementById("timer").innerText = time;
+    timer = setInterval(()=>{
+        time--;
+        document.getElementById("timer").innerText = time;
+        if(time===0){
+            clearInterval(timer);
+            score -= 5;
+            document.getElementById("score").innerText = score;
+            document.getElementById("message").innerText = "⏰ زمان تمام شد!";
+            next();
+        }
+    },1000);
+}
+
+function checkAnswer(){
+    clearInterval(timer);
+    let name = nameInput.value.trim();
+    let atomic = Number(atomicInput.value);
+
+    if(name===current.n && atomic===current.a){
+        score += 10;
+        message.innerText = "🎉 آفرین! درست جواب دادی";
+    } else {
+        score -= 5;
+        message.innerText = `❌ پاسخ درست: ${current.n} (${current.a})`;
+    }
+    document.getElementById("score").innerText = score;
+    next();
+}
+
+function next(){
+    q++;
+    if(q>5){
+        setTimeout(()=>{
+            alert("🏁 پایان بازی\nامتیاز نهایی: "+score);
+            location.reload();
+        },800);
+    } else {
+        document.getElementById("qNum").innerText = q;
+        setTimeout(startGame,1000);
+    }
+}
+
+startGame();
+</script>
+
+</body>
+  </html>
